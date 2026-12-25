@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым 2027 годом!</title>
+<link rel="stylesheet" a href="style.css">
+</head>
+<body>
+
+<!-- ===== Прелоадер ===== -->
+<div id="preloader">
+  <button id="startBtn">Зажечь гирлянды</button>
+  <div class="hint">Нажмите, чтобы начать праздник</div>
+</div>
+
+<!-- ===== Основной контент ===== -->
+<div id="main">
+  <canvas id="snowCanvas"></canvas>
+
+  <canvas id="drawCanvas"></canvas>
+
+<!-- Панель инструментов для рисования -->
+<div class="draw-controls">
+  <button id="brushBtn" class="active" title="Рисовать">✏️</button>
+  <button id="eraserBtn" title="Ластик">🧽</button>
+  <button id="clearDrawBtn" title="Очистить всё">🗑️</button>
+</div>
+
+  <!-- Блок счётчика -->
+<div class="gif-counter">
+  Кликов по барашку: <span id="gifCount">0</span>
+</div>
+
+  <img src="gif.gif" class="gif">
+
+  <!-- Гирлянда по периметру -->
+  <div class="garland-frame" id="garlandFrame"></div>
+
+  <!-- Центр -->
+  <div class="center-content">
+    <h1 class="title">С Новым <span>2027</span> годом!</h1>
+    <p class="subtitle">До праздника осталось</p>
+    <div class="timer">
+      <div class="timer-block">
+        <div class="timer-num" id="days">00</div>
+        <div class="timer-label">Дней</div>
+      </div>
+      <div class="timer-block">
+        <div class="timer-num" id="hours">00</div>
+        <div class="timer-label">Часов</div>
+      </div>
+      <div class="timer-block">
+        <div class="timer-num" id="minutes">00</div>
+        <div class="timer-label">Минут</div>
+      </div>
+      <div class="timer-block">
+        <div class="timer-num" id="seconds">00</div>
+        <div class="timer-label">Секунд</div>
+      </div>
+      
+    </div>
+
+    <!-- ПОДАРОК -->
+    <div class="gift-wrapper">
+      <div class="gift" id="gift" title="Нажми, чтобы открыть!">
+        <div class="bow">
+          <div class="bow-loop left"></div>
+          <div class="bow-loop right"></div>
+          <div class="bow-knot"></div>
+          <div class="bow-tail left"></div>
+          <div class="bow-tail right"></div>
+        </div>
+        <div class="box"></div>
+        <div class="lid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Управление снегом -->
+  <div class="snow-control" id="snowControl" style="opacity:0; transition: opacity 1s;">
+    <div class="snow-label">Снег</div>
+    <button id="snowMore" title="Больше снега">＋</button>
+    <button id="snowLess" title="Меньше снега">－</button>
+  </div>
+
+  <!-- Смена цветов гирлянды -->
+  <div class="color-switch" id="colorSwitch" style="opacity:0; transition: opacity 1s;">
+    <div class="switch-label">Цвета</div>
+    <button id="colorBtn" title="Сменить цвета">🎨</button>
+  </div>
+</div>
+
+<!-- ===== Модальное окно предсказания ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-window">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+    <div class="modal-icon">✨</div>
+    <div class="modal-title">Предсказание</div>
+    <div class="modal-text" id="predictionText"></div>
+  </div>
+</div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
